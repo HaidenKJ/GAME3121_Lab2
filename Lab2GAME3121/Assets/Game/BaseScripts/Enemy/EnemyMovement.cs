@@ -6,6 +6,7 @@ public class EnemyMovement : MonoBehaviour
     public Transform Player;
     private Animator anim;
     private NavMeshAgent JimmothyRectangle;
+    private float BaseSpeed = 1;
 
     void Awake()
     {
@@ -20,6 +21,8 @@ public class EnemyMovement : MonoBehaviour
         {
             JimmothyRectangle.SetDestination(Player.position);
         }
+
+        anim.speed = JimmothyRectangle.speed / BaseSpeed;
     }
 
     public void SetSpeed(float s)
