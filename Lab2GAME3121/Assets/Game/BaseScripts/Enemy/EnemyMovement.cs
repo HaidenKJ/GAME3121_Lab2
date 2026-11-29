@@ -4,12 +4,14 @@ using UnityEngine.AI;
 public class EnemyMovement : MonoBehaviour
 {
     public Transform Player;
+    private Animator anim;
     private NavMeshAgent JimmothyRectangle;
 
     void Awake()
     {
         JimmothyRectangle = GetComponent<NavMeshAgent>();
         JimmothyRectangle.speed = GameSettings.EnemySpeed;
+        anim = GetComponent<Animator>();
     }
 
     void Update()
